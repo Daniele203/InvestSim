@@ -1,0 +1,192 @@
+<header>
+  <h1 id="dashboard-title">Carteira de Investimentos</h1>
+</header>
+
+<main class="dashboard" aria-labelledby="dashboard-title">
+  <section class="top-row">
+    <section
+      class="card balance-card"
+      role="region"
+      aria-labelledby="saldo-title"
+    >
+      <h2 id="saldo-title">Saldo Total da Conta</h2>
+      <p class="current-balance">
+        {{ totalBalance | currency : "BRL" : "symbol" : "1.2-2" }}
+      </p>
+
+      <div class="performance">
+        <span>
+          Rent. Total:
+          {{ totalReturn | percent : "1.2-2" }}
+        </span>
+        <span>
+          Variação Dia:
+          {{ dailyVariation | percent : "1.2-2" }}
+        </span>
+      </div>
+
+      <button class="primary-btn action-btn" [routerLink]="['/products']">
+        Encontre o investimento certo para o seu perfil.
+      </button>
+    </section>
+
+    <section
+      class="card risk-profile-card"
+      role="region"
+      aria-labelledby="perfil-title"
+    >
+      <h2 id="perfil-title">Seu Perfil de Risco</h2>
+
+      <div class="profile-status" aria-live="polite">
+        <ng-container *ngIf="isLoadingProfile">
+          <p class="profile-description">Carregando perfil de risco...</p>
+        </ng-container>
+
+        <ng-container *ngIf="!isLoadingProfile && perfil">
+          <div class="profile-display">
+            <strong>{{ perfil.perfil }}</strong>
+            <span class="risk-badge" [ngClass]="riskBadgeClass">
+              {{ perfil.perfil }}
+            </span>
+          </div>
+          <p class="profile-description">
+            {{ perfil.descricao }}
+          </p>
+        </ng-container>
+
+        <ng-container *ngIf="!isLoadingProfile && !perfil">
+          <p class="profile-description" style="color: #f59e0b">
+            Você ainda não tem um perfil de risco definido.
+          </p>
+          <p class="profile-description">
+            Complete o questionário para descobrir seu perfil de investidor.
+          </p>
+        </ng-container>
+      </div>
+
+      <a
+        [routerLink]="['/risk-profile']"
+        class="link-secondary"
+        [attr.aria-label]="
+          perfil
+            ? 'Refazer questionário de perfil de risco'
+            : 'Fazer questionário de perfil de risco'
+        "
+      >
+        {{ perfil ? "Refazer Questionário" : "Fazer Questionário" }}
+      </a>
+    </section>
+  </section>
+
+  <section
+    class="charts-row"
+    aria-label="Gráficos da carteira de investimentos"
+  >
+    <section class="card" role="region" aria-labelledby="evolucao-title">
+      <h2 id="evolucao-title">Evolução do Patrimônio</h2>
+      <div class="chart-wrapper">
+        <canvas
+          #evolutionChartCanvas
+          *ngIf="canShowCharts && investimentos.length"
+          aria-hidden="true"
+        ></canvas>
+
+        <div
+          *ngIf="isLoadingInvestments"
+          class="no-data"
+          role="status"
+          aria-live="polite"
+        >
+          Carregando dados...
+        </div>
+
+        <div
+          *ngIf="!isLoadingInvestments && !investimentos.length"
+          class="no-data"
+        >
+          Sem dados para exibir. Adicione investimentos para visualizar o
+          gráfico.
+        </div>
+      </div>
+    </section>
+
+    <section class="card" role="region" aria-labelledby="composicao-title">
+      <h2 id="composicao-title">Composição da Carteira</h2>
+      <div class="chart-wrapper small-chart">
+        <canvas
+          #portfolioChartCanvas
+          *ngIf="canShowCharts && investimentos.length"
+          aria-hidden="true"
+        ></canvas>
+
+        <div
+          *ngIf="isLoadingInvestments"
+          class="no-data"
+          style="height: 250px"
+          role="status"
+          aria-live="polite"
+        >
+          Carregando dados...
+        </div>
+
+        <div
+          *ngIf="!isLoadingInvestments && !investimentos.length"
+          class="no-data"
+          style="height: 250px"
+        >
+          Sem dados para exibir
+        </div>
+      </div>
+
+      <div class="portfolio-legend" *ngIf="portfolioLegend.length">
+        <div class="legend-item" *ngFor="let item of portfolioLegend">
+          <span
+            class="color-dot"
+            [ngStyle]="{ 'background-color': item.color }"
+          ></span>
+          <span class="label">{{ item.label }}</span>
+          <span class="value">{{ item.value | currency : "BRL" }}</span>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <section
+    class="card recommendations-card"
+    role="region"
+    aria-labelledby="investimentos-title"
+  >
+    <h2 id="investimentos-title">Investimentos do Cliente</h2>
+
+    <ng-container *ngIf="isLoadingInvestments">
+      <p role="status" aria-live="polite">Carregando investimentos...</p>
+    </ng-container>
+
+    <table *ngIf="!isLoadingInvestments && investimentos?.length">
+      <caption class="sr-only">
+        Tabela com os investimentos do cliente contendo tipo, data, valor e
+        rentabilidade.
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">Tipo</th>
+          <th scope="col">Data</th>
+          <th scope="col">Valor</th>
+          <th scope="col">Rentabilidade</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let inv of investimentos">
+          <td>{{ inv.tipo }}</td>
+          <td>{{ inv.data | date : "dd/MM/yyyy" }}</td>
+          <td>{{ inv.valor | currency : "BRL" }}</td>
+          <td>{{ inv.rentabilidade | percent : "1.1-2" }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p *ngIf="!isLoadingInvestments && !investimentos?.length">
+      Não há investimentos cadastrados para este cliente.
+    </p>
+  </section>
+</main>

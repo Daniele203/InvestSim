@@ -1,0 +1,83 @@
+<div class="login-container">
+  <div class="login-card">
+    <div class="login-header">
+      <div class="brand">
+        <img
+          src="assets/caixa-logo.png"
+          alt="Logotipo CAIXA"
+          class="brand-logo"
+        />
+        <div class="brand-text">
+          <span class="brand-title">CAIXA InvestSim</span>
+          <span class="brand-subtitle">Simulador de Investimentos</span>
+        </div>
+      </div>
+
+      <p class="login-subtitle">Acesse sua conta</p>
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+      <div class="form-group">
+        <label for="email">E-mail</label>
+        <input
+          type="email"
+          id="email"
+          formControlName="email"
+          placeholder="seu@email.com"
+          [class.error]="email?.invalid && email?.touched"
+          class="form-input"
+        />
+        <div class="error-message" *ngIf="email?.invalid && email?.touched">
+          <span *ngIf="email?.errors?.['required']">E-mail é obrigatório</span>
+          <span *ngIf="email?.errors?.['email']">Digite um e-mail válido</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="senha">Senha</label>
+        <input
+          type="password"
+          id="senha"
+          formControlName="senha"
+          placeholder="Digite sua senha"
+          [class.error]="senha?.invalid && senha?.touched"
+          class="form-input"
+        />
+        <div class="error-message" *ngIf="senha?.invalid && senha?.touched">
+          <span *ngIf="senha?.errors?.['required']">Senha é obrigatória</span>
+          <span *ngIf="senha?.errors?.['minlength']">
+            Senha deve ter pelo menos 6 caracteres
+          </span>
+        </div>
+      </div>
+
+      <div
+        class="error-message general-error"
+        *ngIf="errorMessage"
+        role="alert"
+        aria-live="assertive"
+      >
+        {{ errorMessage }}
+      </div>
+
+      <button
+        type="submit"
+        class="login-button"
+        [disabled]="loading || loginForm.invalid"
+        [class.loading]="loading"
+      >
+        <span *ngIf="!loading">Entrar</span>
+        <div class="spinner" *ngIf="loading" aria-hidden="true">
+          <div class="spinner-dot"></div>
+          <div class="spinner-dot"></div>
+          <div class="spinner-dot"></div>
+        </div>
+      </button>
+
+      <div class="login-links">
+        <a href="#" class="link">Esqueci minha senha</a>
+        <a href="#" class="link">Criar nova conta</a>
+      </div>
+    </form>
+  </div>
+</div>

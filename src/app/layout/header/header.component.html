@@ -1,0 +1,16 @@
+<header class="caixa-header">
+  <div class="caixa-header-left">
+    <a [routerLink]="['/dashboard']" class="brand-link">
+      <img src="/assets/caixa-logo.png" alt="CAIXA" class="caixa-logo" />
+      <span class="app-name">InvestSim</span>
+    </a>
+  </div>
+
+  <nav class="caixa-nav">
+    <a [routerLink]="['/dashboard']" routerLinkActive="active">Início</a>
+    <a [routerLink]="['/products']" routerLinkActive="active">Produtos</a>
+    <a [routerLink]="['/risk-profile']" routerLinkActive="active">
+      Perfil de Investidor
+    </a>
+  </nav>
+</header>

@@ -1,0 +1,90 @@
+.caixa-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 24px;
+  background: linear-gradient(135deg, #005ca9, #b26f9b);
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.caixa-header-left {
+  display: flex;
+  align-items: right;
+  gap: 12px;
+}
+
+.brand-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.caixa-logo {
+  height: 42px;
+  object-fit: contain;
+}
+
+.app-name {
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.caixa-nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.caixa-nav a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 1.2rem;
+  padding: 6px 10px;
+  border-radius: 4px;
+  opacity: 0.9;
+  font-weight: 500;
+}
+
+.caixa-nav a:hover {
+  background: rgb(250, 243, 243);
+  /* opacity: 1; */
+  color: #005daa;
+}
+
+.caixa-nav a.active {
+  background: rgba(255, 255, 255, 0.2);
+  font-weight: 600;
+}
+
+.caixa-header-right {
+  font-size: 0.9rem;
+  opacity: 0.95;
+}
+
+.user-label {
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .caixa-header {
+    padding: 12px 16px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .caixa-nav {
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    row-gap: 4px;
+  }
+
+  .caixa-nav a {
+    font-size: 0.95rem;
+    padding: 4px 8px;
+  }
+}

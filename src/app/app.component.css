@@ -1,0 +1,4 @@
+.app-main-shell {
+  min-height: calc(100vh - 56px);
+  background: #f3f4f6;
+}

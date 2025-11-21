@@ -57,3 +57,25 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+O InvestSim é uma aplicação Angular que apresenta um dashboard com informações da carteira de investimentos do cliente. Entre os principais recursos, destacam-se:
+
+- Gráficos interativos com uso da biblioteca Chart.js
+- Elementos de acessibilidade nos componentes, como role="alert", aria-live="assertive" e aria-hidden="true"
+- Responsividade, adaptado para telas menores
+- Questionário de perfil de investidor, implementado com Angular Material
+- Integração com API via HttpClient
+- Uso de RxJS no fluxo de autenticação, com tratamento reativo da resposta e armazenamento do token JWT
+- Identidade visual com uso da logo da Caixa e cores conforme o manual da marca
+- Testes Automatizados. Os testes foram implementados com:
+- Jasmine como framework de assertions
+- Karma como test runner
+- Execução via comando:
+  ng test
+- A cobertura de testes foi obtida com:
+  ng test --code-coverage
+- Cobertura Atual
+  Statements: 68.36%
+  Branches: 60.31%
+  Functions: 67.70%
+  Lines: 69.05%

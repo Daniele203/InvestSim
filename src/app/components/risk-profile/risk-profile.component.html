@@ -1,0 +1,373 @@
+<header>
+  <h1 id="risk-profile-title">Avaliação de Perfil de Investidor</h1>
+
+  <p *ngIf="!hasExistingProfile" id="risk-instructions">
+    Responda às 9 perguntas para descobrir qual é o seu perfil de risco.
+  </p>
+
+  <p *ngIf="hasExistingProfile" id="risk-instructions" style="color: white">
+    Você já possui um perfil cadastrado. Refaça o questionário para atualizar
+    seu perfil.
+  </p>
+</header>
+
+<main
+  class="container"
+  aria-labelledby="risk-profile-title"
+  aria-describedby="risk-instructions"
+>
+  <form
+    #riskForm="ngForm"
+    class="questionnaire-form"
+    (ngSubmit)="calculateScore()"
+    role="form"
+  >
+    <mat-card
+      class="question-card"
+      [class.missing-answer]="missingAnswers['q1']"
+      role="group"
+      aria-required="true"
+      aria-labelledby="q1-label"
+    >
+      <mat-card-content>
+        <h3 id="q1-label">
+          1. Qual o seu principal objetivo ao investir seu dinheiro?
+        </h3>
+        <mat-radio-group
+          name="q1"
+          [(ngModel)]="quizAnswers.q1"
+          aria-labelledby="q1-label"
+        >
+          <mat-radio-button [value]="1" class="option">
+            Preservar meu patrimônio assumindo um menor risco
+          </mat-radio-button>
+          <mat-radio-button [value]="2" class="option">
+            Uma combinação entre preservação do patrimônio e sua valorização
+          </mat-radio-button>
+          <mat-radio-button [value]="3" class="option">
+            Maximizar o potencial de ganho assumindo um maior risco
+          </mat-radio-button>
+        </mat-radio-group>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card
+      class="question-card"
+      [class.missing-answer]="missingAnswers['q2']"
+      role="group"
+      aria-required="true"
+      aria-labelledby="q2-label"
+    >
+      <mat-card-content>
+        <h3 id="q2-label">
+          2. Por quanto tempo pretende deixar seu dinheiro investido?
+        </h3>
+        <mat-radio-group
+          name="q2"
+          [(ngModel)]="quizAnswers.q2"
+          aria-labelledby="q2-label"
+        >
+          <mat-radio-button [value]="1" class="option">
+            Até 1 ano
+          </mat-radio-button>
+          <mat-radio-button [value]="2" class="option">
+            1 a 5 anos
+          </mat-radio-button>
+          <mat-radio-button [value]="3" class="option">
+            Mais de 5 anos
+          </mat-radio-button>
+        </mat-radio-group>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card
+      class="question-card"
+      [class.missing-answer]="missingAnswers['q3']"
+      role="group"
+      aria-required="true"
+      aria-labelledby="q3-label"
+    >
+      <mat-card-content>
+        <h3 id="q3-label">
+          3. Qual é a sua necessidade em relação ao dinheiro que está
+          investindo?
+        </h3>
+        <mat-radio-group
+          name="q3"
+          [(ngModel)]="quizAnswers.q3"
+          aria-labelledby="q3-label"
+        >
+          <mat-radio-button [value]="1" class="option">
+            Preciso deste dinheiro como complemento de renda
+          </mat-radio-button>
+          <mat-radio-button [value]="2" class="option">
+            Eventualmente posso precisar utilizar uma parte dele
+          </mat-radio-button>
+          <mat-radio-button [value]="3" class="option">
+            Não tenho necessidade imediata deste dinheiro
+          </mat-radio-button>
+        </mat-radio-group>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card
+      class="question-card"
+      [class.missing-answer]="missingAnswers['q4']"
+      role="group"
+      aria-required="true"
+      aria-labelledby="q4-label"
+    >
+      <mat-card-content>
+        <h3 id="q4-label">
+          4. Qual percentual da sua renda você investe regularmente?
+        </h3>
+        <mat-radio-group
+          name="q4"
+          [(ngModel)]="quizAnswers.q4"
+          aria-labelledby="q4-label"
+        >
+          <mat-radio-button [value]="1" class="option">
+            Até 10%
+          </mat-radio-button>
+          <mat-radio-button [value]="2" class="option">
+            De 10% a 20%
+          </mat-radio-button>
+          <mat-radio-button [value]="3" class="option">
+            Acima de 20%
+          </mat-radio-button>
+        </mat-radio-group>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card
+      class="question-card"
+      [class.missing-answer]="missingAnswers['q5']"
+      role="group"
+      aria-required="true"
+      aria-labelledby="q5-label"
+    >
+      <mat-card-content>
+        <h3 id="q5-label">
+          5. Por conta de oscilações do mercado, considere que seus
+          investimentos percam 10% do valor aplicado. Neste caso, o que você
+          faria?
+        </h3>
+        <mat-radio-group
+          name="q5"
+          [(ngModel)]="quizAnswers.q5"
+          aria-labelledby="q5-label"
+        >
+          <mat-radio-button [value]="1" class="option">
+            Não sei o que faria
+          </mat-radio-button>
+          <mat-radio-button [value]="1" class="option">
+            Tiraria todo o dinheiro
+          </mat-radio-button>
+          <mat-radio-button [value]="2" class="option">
+            Manteria o dinheiro
+          </mat-radio-button>
+          <mat-radio-button [value]="3" class="option">
+            Colocaria mais dinheiro
+          </mat-radio-button>
+        </mat-radio-group>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card
+      class="question-card"
+      [class.missing-answer]="missingAnswers['q6']"
+      role="group"
+      aria-required="true"
+      aria-labelledby="q6-label"
+    >
+      <mat-card-content>
+        <h3 id="q6-label">
+          6. Considerando sua formação, é possível afirmar que:
+        </h3>
+        <mat-radio-group
+          name="q6"
+          [(ngModel)]="quizAnswers.q6"
+          aria-labelledby="q6-label"
+        >
+          <mat-radio-button [value]="1" class="option">
+            Não possuo formação relacionada ao mercado financeiro
+          </mat-radio-button>
+          <mat-radio-button [value]="2" class="option">
+            Minha formação é pouco relacionada ao mercado financeiro
+          </mat-radio-button>
+          <mat-radio-button [value]="3" class="option">
+            Minha formação está substancialmente relacionada ao mercado
+            financeiro
+          </mat-radio-button>
+          <mat-radio-button [value]="3" class="option">
+            Minha formação está diretamente relacionada ao mercado financeiro
+          </mat-radio-button>
+        </mat-radio-group>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card
+      class="question-card"
+      [class.missing-answer]="missingAnswers['q7']"
+      role="group"
+      aria-required="true"
+      aria-labelledby="q7-label"
+    >
+      <mat-card-content>
+        <h3 id="q7-label">
+          7. Considerando sua experiência profissional, é possível afirmar que:
+        </h3>
+        <mat-radio-group
+          name="q7"
+          [(ngModel)]="quizAnswers.q7"
+          aria-labelledby="q7-label"
+        >
+          <mat-radio-button [value]="1" class="option">
+            Não possuo experiência sobre mercado financeiro
+          </mat-radio-button>
+          <mat-radio-button [value]="2" class="option">
+            Tenho alguma experiência em mercado financeiro e preciso de
+            orientação profissional antes de investir
+          </mat-radio-button>
+          <mat-radio-button [value]="3" class="option">
+            Minha experiência em mercado financeiro é razoável e algumas vezes
+            preciso de orientação profissional
+          </mat-radio-button>
+          <mat-radio-button [value]="3" class="option">
+            Tenho vasto conhecimento em mercado financeiro e me sinto seguro ao
+            investir sem orientação profissional
+          </mat-radio-button>
+        </mat-radio-group>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card
+      class="question-card"
+      [class.missing-answer]="missingAnswers['q8']"
+      role="group"
+      aria-required="true"
+      aria-labelledby="q8-label"
+    >
+      <mat-card-content>
+        <h3 id="q8-label">
+          8. Como você descreveria sua expectativa de renda futura para os
+          próximos 5 anos?
+        </h3>
+        <mat-radio-group
+          name="q8"
+          [(ngModel)]="quizAnswers.q8"
+          aria-labelledby="q8-label"
+        >
+          <mat-radio-button [value]="1" class="option">
+            Minha renda deve diminuir devido à aposentadoria, mudança de
+            emprego, diminuição de faturamento, etc
+          </mat-radio-button>
+          <mat-radio-button [value]="2" class="option">
+            Minha renda deve se manter estável
+          </mat-radio-button>
+          <mat-radio-button [value]="3" class="option">
+            Minha renda deve aumentar devido a uma promoção, novo emprego,
+            aumento de faturamento, etc
+          </mat-radio-button>
+        </mat-radio-group>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card
+      class="question-card"
+      [class.missing-answer]="missingAnswers['q9']"
+      role="group"
+      aria-required="true"
+      aria-labelledby="q9-label"
+    >
+      <mat-card-content>
+        <h3 id="q9-label">
+          9. Pretende realizar operações com derivativos (ex.: Opções, Futuro,
+          etc.)?
+        </h3>
+        <mat-radio-group
+          name="q9"
+          [(ngModel)]="quizAnswers.q9"
+          aria-labelledby="q9-label"
+        >
+          <mat-radio-button [value]="1" class="option"> Não </mat-radio-button>
+          <mat-radio-button [value]="3" class="option"> Sim </mat-radio-button>
+        </mat-radio-group>
+      </mat-card-content>
+    </mat-card>
+
+    <button
+      mat-raised-button
+      color="primary"
+      type="submit"
+      class="submit-btn"
+      [disabled]="isLoading"
+      [attr.aria-busy]="isLoading ? 'true' : null"
+    >
+      <mat-spinner
+        diameter="20"
+        *ngIf="isLoading"
+        aria-hidden="true"
+      ></mat-spinner>
+      <span *ngIf="!isLoading">Descobrir Meu Perfil de Investidor</span>
+    </button>
+  </form>
+
+  <div
+    *ngIf="showResults && userProfile"
+    id="result-area"
+    class="result-area"
+    role="region"
+    aria-live="polite"
+    aria-labelledby="resultado-title"
+  >
+    <mat-card>
+      <mat-card-content>
+        <h2 id="resultado-title">Seu Resultado:</h2>
+        <div class="score-display">
+          Pontuação Total:
+          <strong id="final-score">{{ totalScore }}</strong> de 27
+        </div>
+        <p class="profile-title" [ngClass]="userProfile.class">
+          {{ userProfile.name }}
+        </p>
+        <p>{{ userProfile.description }}</p>
+
+        <h3 style="margin-top: 20px">Próximos Passos:</h3>
+        <p>
+          Com base no seu perfil, você verá as recomendações de produtos mais
+          adequadas no Dashboard.
+        </p>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <div *ngIf="showResults" style="display: flex; gap: 1rem; margin-top: 1rem">
+    <button
+      mat-raised-button
+      color="accent"
+      class="submit-btn"
+      (click)="saveProfileAndRedirect()"
+      [disabled]="isLoading"
+      style="flex: 1"
+      [attr.aria-busy]="isLoading ? 'true' : null"
+    >
+      <mat-spinner
+        diameter="20"
+        *ngIf="isLoading"
+        aria-hidden="true"
+      ></mat-spinner>
+      <span *ngIf="!isLoading">Salvar Perfil e Ir para Dashboard</span>
+    </button>
+
+    <button
+      mat-raised-button
+      class="submit-btn"
+      (click)="cancelAndGoBack()"
+      [disabled]="isLoading"
+      style="flex: 1; background-color: #2563eb"
+    >
+      Cancelar
+    </button>
+  </div>
+</main>

@@ -1,0 +1,99 @@
+{
+  "perfil-risco": {
+    "clienteId": 123,
+    "perfil": "Moderado",
+    "descricao": "Perfil equilibrado entre segurança e rentabilidade.",
+    "pontuacao": 65
+  },
+  "investimentos": [
+    {
+      "id": "1",
+      "clienteId": 123,
+      "tipo": "CDB",
+      "valor": 5000,
+      "rentabilidade": 0.12,
+      "data": "2025-01-15"
+    },
+    {
+      "id": "2",
+      "clienteId": 123,
+      "tipo": "Fundo Multimercado",
+      "valor": 3000,
+      "rentabilidade": 0.08,
+      "data": "2025-03-10"
+    },
+    {
+      "id": "3",
+      "clienteId": 123,
+      "tipo": "Tesouro Direto",
+      "valor": 10000,
+      "rentabilidade": 0.11,
+      "data": "2024-11-20"
+    },
+    {
+      "id": "4",
+      "clienteId": 123,
+      "tipo": "LCI",
+      "valor": 7500,
+      "rentabilidade": 0.09,
+      "data": "2024-08-05"
+    }
+  ],
+  "produtos-recomendados": [
+    {
+      "id": "1",
+      "nome": "CDB Caixa 2026",
+      "tipo": "CDB",
+      "risco": "Baixo",
+      "rentabilidade": 0.132,
+      "investimentoMinimo": 1000,
+      "descricao": "CDB de liquidez diária ideal para perfis conservadores."
+    },
+    {
+      "id": "2",
+      "nome": "Fundo Multimercado XPTO",
+      "tipo": "Fundo",
+      "risco": "Medio",
+      "rentabilidade": 0.156,
+      "investimentoMinimo": 500,
+      "descricao": "Fundo equilibrado com posições em renda fixa e variável."
+    },
+    {
+      "id": "3",
+      "nome": "ETF IVVB11",
+      "tipo": "ETF",
+      "risco": "Alto",
+      "rentabilidade": 0.173,
+      "investimentoMinimo": 100,
+      "descricao": "ETF que replica o S&P 500, recomendado para perfis arrojados."
+    }
+  ],
+  "simular-investimento": [
+    {
+      "taxas": {
+        "CDB": 0.12,
+        "Fundo": 0.15,
+        "ETF": 0.18,
+        "LCI": 0.09,
+        "Tesouro Direto": 0.11
+      },
+      "id": "509e"
+    },
+    {
+      "id": "f65c",
+      "valor": 1000,
+      "prazoMeses": 36,
+      "tipo": "CDB"
+    }
+  ],
+  "usuarios": [
+    {
+      "id": "1",
+      "email": "cliente@exemplo.com",
+      "senha": "123456",
+      "clienteId": 123,
+      "nome": "João Silva",
+      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjMiLCJuYW1lIjoiSm_Do28gU2lsdmEiLCJpYXQiOjE1MTYyMzkwMjJ9.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV_adQssw5c"
+    }
+  ]
+}

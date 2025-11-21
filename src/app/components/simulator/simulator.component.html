@@ -1,0 +1,181 @@
+<div class="simulator-container">
+  <header class="simulator-header">
+    <h1 id="simulator-title">Simulador de Investimentos</h1>
+    <p id="simulator-description">
+      Simule o retorno do seu investimento ao longo do tempo
+    </p>
+  </header>
+
+  <main
+    class="container"
+    aria-labelledby="simulator-title"
+    aria-describedby="simulator-description"
+  >
+    <!--
+    <button (click)="voltarParaProdutos()" class="back-btn">
+      ← Voltar aos Produtos
+    </button>
+    -->
+
+    <div class="simulator-content">
+      <section
+        class="control-panel"
+        role="form"
+        aria-label="Formulário de simulação de investimentos"
+      >
+        <div
+          class="product-info"
+          *ngIf="produtoSelecionado"
+          role="region"
+          aria-labelledby="produto-selecionado-titulo"
+        >
+          <h3 id="produto-selecionado-titulo">
+            {{ produtoSelecionado.nome }}
+          </h3>
+          <div class="product-details">
+            <span class="product-type">
+              {{ produtoSelecionado.tipo }}
+            </span>
+            <span
+              class="risk-badge risk-{{
+                produtoSelecionado.risco.toLowerCase()
+              }}"
+              [attr.aria-label]="'Nível de risco: ' + produtoSelecionado.risco"
+            >
+              {{ produtoSelecionado.risco }}
+            </span>
+          </div>
+          <p class="product-description">
+            {{ produtoSelecionado.descricao }}
+          </p>
+        </div>
+
+        <div class="simulation-form">
+          <div class="form-group">
+            <label for="valorInvestimento">Valor do Investimento</label>
+            <input
+              type="number"
+              id="valorInvestimento"
+              [(ngModel)]="valorInvestimento"
+              [min]="produtoSelecionado?.investimentoMinimo || 0"
+              class="form-input"
+            />
+            <small *ngIf="produtoSelecionado">
+              Mínimo:
+              {{ produtoSelecionado.investimentoMinimo | currency : "BRL" }}
+            </small>
+          </div>
+
+          <div class="form-group">
+            <label for="prazoMeses">Prazo (meses)</label>
+            <input
+              type="range"
+              id="prazoMeses"
+              [(ngModel)]="prazoMeses"
+              min="1"
+              max="360"
+              class="form-range"
+            />
+            <div class="range-value">{{ prazoMeses }} meses</div>
+          </div>
+
+          <button
+            (click)="simularInvestimento()"
+            class="simulate-btn"
+            [disabled]="carregando"
+            [attr.aria-busy]="carregando ? 'true' : null"
+            [attr.aria-label]="
+              carregando
+                ? 'Simulando investimento'
+                : 'Simular investimento com os valores informados'
+            "
+          >
+            {{ carregando ? "Simulando..." : " Simular Investimento" }}
+          </button>
+
+          <div
+            *ngIf="erro"
+            class="error-message"
+            role="alert"
+            aria-live="assertive"
+          >
+            {{ erro }}
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="results-panel"
+        *ngIf="simulacaoResult"
+        role="region"
+        aria-live="polite"
+        aria-labelledby="resultado-simulacao-titulo"
+      >
+        <div class="results-header">
+          <h2 id="resultado-simulacao-titulo">Resultado da Simulação</h2>
+          <button
+            (click)="novaSimulacao()"
+            class="new-simulation-btn"
+            aria-label="Iniciar uma nova simulação de investimento"
+          >
+            Nova Simulação
+          </button>
+        </div>
+
+        <div class="results-grid">
+          <div class="result-card">
+            <div class="result-label">Valor Aportado</div>
+            <div class="result-value">
+              {{ valorAportado | currency : "BRL" }}
+            </div>
+          </div>
+
+          <div class="result-card">
+            <div class="result-label">Valor Final</div>
+            <div class="result-value highlight">
+              {{ simulacaoResult.valorFinal | currency : "BRL" }}
+            </div>
+          </div>
+
+          <div class="result-card">
+            <div class="result-label">Ganho Bruto</div>
+            <div class="result-value profit">
+              +{{ valorGanho | currency : "BRL" }}
+            </div>
+          </div>
+
+          <div class="result-card">
+            <div class="result-label">Rentabilidade</div>
+            <div class="result-value rentability">
+              {{ rentabilidadeLiquida | percent : "1.2-2" }}
+            </div>
+          </div>
+        </div>
+
+        <div class="simulation-details">
+          <p>{{ simulacaoResult.detalhes }}</p>
+        </div>
+
+        <div class="chart-section">
+          <h3>Evolução do Investimento</h3>
+          <div class="chart-container">
+            <canvas
+              #evolutionChartCanvas
+              *ngIf="canShowChart"
+              class="evolution-chart"
+              aria-hidden="true"
+            ></canvas>
+            <div
+              *ngIf="!canShowChart"
+              class="chart-placeholder"
+              role="status"
+              aria-live="polite"
+            >
+              Gráfico disponível apenas no navegador
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>

@@ -1,0 +1,117 @@
+<header>
+  <h1 id="produtos-title">Produtos de Investimento</h1>
+  <p id="produtos-description">
+    Escolha o produto ideal para seu perfil e simule seu investimento
+  </p>
+</header>
+
+<main
+  class="container"
+  aria-labelledby="produtos-title"
+  aria-describedby="produtos-description"
+>
+  <!--
+  <a (click)="goToDashboard()" class="back-link" style="cursor: pointer">
+    ← Voltar ao Dashboard
+  </a>
+  -->
+
+  <section class="filters" aria-label="Filtros de produtos de investimento">
+    <div class="filter-group">
+      <label for="filter-type">Filtrar por Tipo</label>
+      <select
+        id="filter-type"
+        [(ngModel)]="selectedTypeFilter"
+        (change)="filterProducts()"
+      >
+        <option value="todos">Todos os Tipos</option>
+        <option value="cdb">CDB</option>
+        <option value="fundo">Fundos</option>
+        <option value="etf">ETF</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="filter-risk">Filtrar por Risco</label>
+      <select
+        id="filter-risk"
+        [(ngModel)]="selectedRiskFilter"
+        (change)="filterProducts()"
+      >
+        <option value="todos">Todos os Níveis</option>
+        <option value="baixo">Baixo Risco</option>
+        <option value="medio">Médio Risco</option>
+        <option value="alto">Alto Risco</option>
+      </select>
+    </div>
+  </section>
+
+  <section
+    class="products-grid"
+    aria-label="Lista de produtos de investimento"
+    aria-live="polite"
+  >
+    <div
+      *ngIf="produtosFiltrados.length === 0"
+      class="empty-state"
+      role="status"
+    >
+      <h3>Nenhum produto encontrado</h3>
+      <p>Tente ajustar os filtros para ver mais opções</p>
+    </div>
+
+    <div
+      *ngFor="let product of produtosFiltrados; let i = index"
+      class="product-card"
+      role="article"
+      [attr.aria-labelledby]="'product-' + i"
+      [attr.aria-describedby]="'product-desc-' + i"
+    >
+      <div class="product-header">
+        <div>
+          <div class="product-name" [id]="'product-' + i">
+            {{ product.nome }}
+          </div>
+          <div class="product-type">
+            {{ product.tipo }}
+          </div>
+        </div>
+
+        <span
+          class="risk-badge risk-{{ product.risco.toLowerCase() }}"
+          [attr.aria-label]="'Nível de risco: ' + product.risco"
+        >
+          {{ product.risco }}
+        </span>
+      </div>
+
+      <div class="product-details">
+        <div class="detail-row">
+          <span class="detail-label">Rentabilidade</span>
+          <span class="detail-value rentability">
+            {{ product.rentabilidade | percent : "1.1-2" }}
+          </span>
+        </div>
+
+        <div class="detail-row">
+          <span class="detail-label">Investimento Mínimo</span>
+          <span class="detail-value">
+            {{ product.investimentoMinimo | currency : "BRL" }}
+          </span>
+        </div>
+      </div>
+
+      <p class="product-description" [id]="'product-desc-' + i">
+        {{ product.descricao }}
+      </p>
+
+      <button
+        class="simulate-btn"
+        (click)="goToSimulator(product)"
+        [attr.aria-label]="'Simular investimento em ' + product.nome"
+      >
+        Simular Investimento
+      </button>
+    </div>
+  </section>
+</main>
